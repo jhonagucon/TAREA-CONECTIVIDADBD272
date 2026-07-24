@@ -60,3 +60,7 @@ El script `script.sql` incluye la creación y estructuración completa de la bas
 - **Base de Datos:** MySQL / MariaDB
 - **Frontend:** HTML5, CSS3, JavaScript (Fetch API / Async-Await)
 - **Servidor:** XAMPP / Apache
+
+---
+
+© 2026 Jonathan Gerson Gutierrez Condori. Todos los derechos reservados.
