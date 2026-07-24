@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGBD SQL Terminal - INF-272 | Jonathan Gerson Gutierrez Condori (1794689)</title>
+    <style>
+        :root {
+            --brand-cyan: #06b6d4;
+            --brand-cyan-glow: #22d3ee;
+            --emerald-accent: #10b981;
+            --violet-accent: #8b5cf6;
+            --dark-bg: #090d16;
+            --panel-bg: #0f172a;
+            --subpanel-bg: #1e293b;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+            color: var(--text-main);
+            padding: 20px 12px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .console-chassis {
+            width: 100%;
+            max-width: 950px;
+            background-color: var(--panel-bg);
+            border: 2px solid var(--brand-cyan);
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.25), 0 10px 30px rgba(0, 0, 0, 0.8);
+            padding: 18px;
+        }
+
+        .masthead-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 12px; 
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .system-pill {
+            background: linear-gradient(135deg, var(--brand-cyan), #0284c7);
+            color: #030712;
+            font-family: 'Arial Black', sans-serif;
+            font-size: 13px;
+            font-weight: 900;
+            padding: 5px 16px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+        }
+
+        .user-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--brand-cyan-glow);
+            background: rgba(6, 182, 212, 0.1);
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .primary-nav-bar {
+            background-color: var(--subpanel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .nav-links { display: flex; gap: 10px; list-style: none; }
+
+        .nav-links button, .nav-links a {
+            background: transparent; 
+            border: 1px solid transparent; 
+            color: var(--text-muted);
+            font-size: 12px; 
+            font-weight: 700; 
+            text-transform: uppercase;
+            cursor: pointer; 
+            padding: 6px 14px; 
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links button:hover, .nav-links a:hover, .nav-links button.active {
+            color: #ffffff;
+            background-color: rgba(6, 182, 212, 0.2);
+            border-color: var(--brand-cyan);
+            box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+        }
+
+        .subnav-strip {
+            background-color: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px 14px; 
+            font-size: 12px; 
+            font-weight: 600;
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 14px;
+            color: var(--text-muted);
+        }
+
+        .section-banner {
+            background: linear-gradient(90deg, rgba(6, 182, 212, 0.15), rgba(139, 92, 246, 0.15));
+            border-left: 4px solid var(--brand-cyan);
+            color: var(--text-main); 
+            font-weight: 700; 
+            font-size: 13px;
+            text-transform: uppercase; 
+            padding: 8px 12px; 
+            border-radius: 4px;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        textarea.sql-input {
+            width: 100%; 
+            height: 150px; 
+            background-color: #030712;
+            color: var(--brand-cyan-glow);
+            border: 1px solid var(--brand-cyan);
+            border-radius: 6px;
+            font-family: 'Consolas', 'Fira Code', monospace;
+            font-size: 13px; 
+            font-weight: 600; 
+            padding: 12px; 
+            margin-bottom: 12px; 
+            outline: none;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+            resize: vertical;
+        }
+
+        textarea.sql-input:focus {
+            border-color: var(--brand-cyan-glow);
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 12px rgba(34, 211, 238, 0.4);
+        }
+
+        .preset-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+            background: var(--subpanel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 8px;
+        }
+
+        .btn-preset {
+            background-color: #1e293b;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s ease;
+        }
+
+        .btn-preset:hover {
+            background-color: var(--brand-cyan);
+            color: #030712;
+            border-color: var(--brand-cyan-glow);
+            box-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+        }
+
+        .action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-run {
+            background: linear-gradient(135deg, var(--emerald-accent), #059669);
+            color: #ffffff;
+            border: none; 
+            border-radius: 6px;
+            font-size: 13px; 
+            font-weight: 900;
+            padding: 10px 28px; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .btn-run:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+        }
+
+        .results-box {
+            background-color: var(--subpanel-bg); 
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 14px; 
+            min-height: 140px; 
+            overflow-x: auto; 
+            margin-top: 10px; 
+            clear: both;
+        }
+
+        table.result-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: #0f172a; 
+            font-size: 12px; 
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        table.result-table th, table.result-table td { 
+            border: 1px solid var(--border-color); 
+            padding: 8px 12px; 
+            text-align: left; 
+        }
+        table.result-table th { 
+            background: #1e293b; 
+            color: var(--brand-cyan-glow);
+            text-transform: uppercase; 
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        table.result-table tr:nth-child(even) { background-color: #131c2e; }
+        table.result-table tr:hover { background-color: rgba(6, 182, 212, 0.08); }
+    </style>
+</head>
+<body>
+
+<div class="console-chassis">
+    <!-- Header -->
+    <div class="masthead-row">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <div class="system-pill">SQL SGBD</div>
+            <strong style="font-size:15px; text-transform:uppercase; letter-spacing:0.5px; color:#ffffff;">Terminal de Base de Datos (MySQL)</strong>
+        </div>
+        <div class="user-tag">Estudiante: JONATHAN GERSON GUTIERREZ CONDORI | RU: 1794689</div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <div class="primary-nav-bar">
+        <div class="nav-links">
+            <button class="active">💻 Consola SQL</button>
+            <a href="juego.html">🎮 GOTY Vault</a>
+        </div>
+    </div>
+
+    <!-- Subnav -->
+    <div class="subnav-strip">
+        <div>Inicio &gt; SQL &gt; <span style="color:var(--brand-cyan-glow);">Conexión PHP / MySQL (bdjuegos)</span></div>
+        <div><span style="cursor:pointer; text-decoration:underline; color:var(--brand-cyan-glow);" onclick="loadPreset('SHOW_TABLES')">🔍 Ver Tablas BD</span></div>
+    </div>
+
+    <!-- Query Area Header -->
+    <div class="section-banner">Área de Consultas SQL / PL-SQL</div>
+
+    <!-- SQL Textarea -->
+    <textarea id="sqlQuery" class="sql-input" placeholder="Escriba su consulta SQL o seleccione un botón del menú predeterminado..."></textarea>
+    
+    <!-- Presets Toolbar for ALL Database Operations -->
+    <div style="font-size:11px; font-weight:700; margin-bottom:6px; color:var(--brand-cyan-glow);">ACCESOS RÁPIDOS POR CATEGORÍA SQL:</div>
+    <div class="preset-toolbar">
+        <button class="btn-preset" onclick="loadPreset('DDL')">1. DDL (Tablas Begin/Commit)</button>
+        <button class="btn-preset" onclick="loadPreset('DML')">2. DML (Carga Masiva +80)</button>
+        <button class="btn-preset" onclick="loadPreset('FUNCTION')">3. Función GOTY</button>
+        <button class="btn-preset" onclick="loadPreset('TRIGGER')">4. Trigger Auditoría</button>
+        <button class="btn-preset" onclick="loadPreset('CURSOR')">5. SP / Cursor Géneros</button>
+        <button class="btn-preset" onclick="loadPreset('TRANSACTION')">6. Transacción (Rollback)</button>
+    </div>
+
+    <div class="action-row">
+        <div>
+            <button type="button" class="btn-preset" style="background:#334155;" onclick="document.getElementById('sqlQuery').value=''">Limpiar Texto</button>
+        </div>
+        <button type="button" class="btn-run" onclick="executeCurrentQuery()">RUN ▶</button>
+    </div>
+
+    <!-- Results Area -->
+    <div class="section-banner" style="margin-top:20px;">Área de Resultados</div>
+    <div class="results-box" id="sqlResultsBox">
+        <p style="color:var(--text-muted); font-size:12px;">Seleccione cualquiera de los botones superiores o haga clic en <strong>RUN ▶</strong> para ver el resultado de la consulta.</p>
+    </div>
+</div>
+
+<script>
+    function setQuery(sql) {
+        document.getElementById('sqlQuery').value = sql;
+    }
+
+    // Presets catalog for DDL, DML, Functions, Triggers, Cursors and Transactions
+    function loadPreset(type) {
+        if (type === 'DDL') {
+            setQuery(`-- 1. ESTRUCTURA DE TABLAS (DDL en Bloque Transaccional)
+START TRANSACTION;
+
+CREATE TABLE IF NOT EXISTS \`categorias\` (
+  \`id_categoria\` INT AUTO_INCREMENT PRIMARY KEY,
+  \`nombre_categoria\` VARCHAR(100) NOT NULL,
+  \`descripcion\` TEXT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS \`juegos\` (
+  \`id_juego\` INT AUTO_INCREMENT PRIMARY KEY,
+  \`titulo\` VARCHAR(150) NOT NULL,
+  \`anio\` INT NOT NULL,
+  \`genero\` VARCHAR(50) NOT NULL,
+  \`plataforma\` VARCHAR(100) NOT NULL,
+  \`desarrollador\` VARCHAR(100) NOT NULL,
+  \`puntuacion_metacritic\` DECIMAL(3,1) NOT NULL,
+  \`clasificacion_esrb\` VARCHAR(10) DEFAULT 'M',
+  \`precio_lanzamiento\` DECIMAL(5,2) DEFAULT 59.99,
+  \`fecha_creacion\` DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS \`premios_juegos\` (
+  \`id_premio\` INT AUTO_INCREMENT PRIMARY KEY,
+  \`id_juego\` INT NOT NULL,
+  \`id_categoria\` INT NOT NULL,
+  \`anio_premio\` INT NOT NULL,
+  \`es_ganador_goty\` TINYINT(1) DEFAULT 0,
+  FOREIGN KEY (\`id_juego\`) REFERENCES \`juegos\`(\`id_juego\`) ON DELETE CASCADE,
+  FOREIGN KEY (\`id_categoria\`) REFERENCES \`categorias\`(\`id_categoria\`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS \`auditoria_juegos\` (
+  \`id_auditoria\` INT AUTO_INCREMENT PRIMARY KEY,
+  \`id_juego\` INT,
+  \`accion\` VARCHAR(50),
+  \`detalle\` VARCHAR(255),
+  \`fecha_registro\` DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS \`estadisticas_genero\` (
+  \`genero\` VARCHAR(50) PRIMARY KEY,
+  \`total_juegos\` INT DEFAULT 0,
+  \`promedio_puntuacion\` DECIMAL(4,2) DEFAULT 0.00,
+  \`total_premios_ganados\` INT DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+COMMIT;`);
+        } else if (type === 'DML') {
+            setQuery(`-- 2. DML: Consulta de Verificación de Juegos Registrados
+SELECT * FROM juegos LIMIT 15;`);
+            executeSql('SELECT * FROM juegos LIMIT 15;');
+        } else if (type === 'FUNCTION') {
+            setQuery(`-- 3. FUNCIÓN ALMACENADA: Evaluar el estado GOTY de un juego
+SELECT 
+    id_juego, 
+    titulo, 
+    anio, 
+    fn_estado_goty_juego(id_juego) AS estado_premio 
+FROM juegos 
+WHERE id_juego IN (1, 2, 3, 10);`);
+            executeSql('SELECT id_juego, titulo, anio, fn_estado_goty_juego(id_juego) AS estado_premio FROM juegos WHERE id_juego IN (1, 2, 3, 10);');
+        } else if (type === 'TRIGGER') {
+            setQuery(`-- 4. TRIGGER: Insertar juego y consultar el registro automático de auditoría
+INSERT INTO \`juegos\` (\`titulo\`, \`anio\`, \`genero\`, \`plataforma\`, \`desarrollador\`, \`puntuacion_metacritic\`, \`clasificacion_esrb\`, \`precio_lanzamiento\`)
+VALUES ('Hades II', 2026, 'Indie/Action', 'PC, Console', 'Supergiant Games', 95.0, 'T', 29.99);
+
+SELECT * FROM \`auditoria_juegos\` ORDER BY id_auditoria DESC LIMIT 5;`);
+            executeSql("INSERT INTO `juegos` (`titulo`, `anio`, `genero`, `plataforma`, `desarrollador`, `puntuacion_metacritic`, `clasificacion_esrb`, `precio_lanzamiento`) VALUES ('Hades II', 2026, 'Indie/Action', 'PC, Console', 'Supergiant Games', 95.0, 'T', 29.99); SELECT * FROM `auditoria_juegos` ORDER BY id_auditoria DESC LIMIT 5;");
+        } else if (type === 'CURSOR') {
+            setQuery(`-- 5. PROCEDIMIENTO CON CURSOR: Recalcular estadísticas por género
+CALL sp_recalcular_estadisticas_genero();
+
+SELECT * FROM estadisticas_genero ORDER BY total_juegos DESC;`);
+            executeSql('CALL sp_recalcular_estadisticas_genero(); SELECT * FROM estadisticas_genero ORDER BY total_juegos DESC;');
+        } else if (type === 'TRANSACTION') {
+            setQuery(`-- 6. TRANSACCIÓN SEGURA: Prueba con Savepoint y Rollback
+START TRANSACTION;
+
+SAVEPOINT sp_punto_retorno;
+
+INSERT INTO \`juegos\` (\`titulo\`, \`anio\`, \`genero\`, \`plataforma\`, \`desarrollador\`, \`puntuacion_metacritic\`, \`clasificacion_esrb\`, \`precio_lanzamiento\`)
+VALUES ('Juego Prueba Cancelada', 2026, 'Beta', 'PC', 'Test Studio', 40.0, 'E', 0.00);
+
+-- Deshacer inserción
+ROLLBACK TO SAVEPOINT sp_punto_retorno;
+
+COMMIT;
+
+-- Verificar que NO existe la fila
+SELECT * FROM \`juegos\` WHERE \`titulo\` = 'Juego Prueba Cancelada';`);
+            executeSql("START TRANSACTION; SAVEPOINT sp_punto_retorno; INSERT INTO `juegos` (`titulo`, `anio`, `genero`, `plataforma`, `desarrollador`, `puntuacion_metacritic`, `clasificacion_esrb`, `precio_lanzamiento`) VALUES ('Juego Prueba Cancelada', 2026, 'Beta', 'PC', 'Test Studio', 40.0, 'E', 0.00); ROLLBACK TO SAVEPOINT sp_punto_retorno; COMMIT; SELECT * FROM `juegos` WHERE `titulo` = 'Juego Prueba Cancelada';");
+        } else if (type === 'SHOW_TABLES') {
+            setQuery('SHOW TABLES;');
+            executeSql('SHOW TABLES;');
+        }
+    }
+
+    async function executeSql(sqlQuery) {
+        const resultsBox = document.getElementById('sqlResultsBox');
+        resultsBox.innerHTML = '<div style="font-weight:bold; color:var(--brand-cyan-glow);">Ejecutando consulta en MySQL...</div>';
+
+        try {
+            const formData = new FormData();
+            formData.append('sql_query', sqlQuery);
+
+            const res = await fetch('ejecutar.php', { method: 'POST', body: formData });
+            const data = await res.json();
+
+            if (data.status === 'error') {
+                resultsBox.innerHTML = `<div style="color:#ef4444; font-weight:bold; padding:10px; background:rgba(239, 68, 68, 0.15); border:1px solid #ef4444; border-radius:6px;">Error MySQL: ${data.message}</div>`;
+            } else if (data.status === 'success_dml') {
+                resultsBox.innerHTML = `<div style="color:#10b981; font-weight:bold; padding:10px; background:rgba(16, 185, 129, 0.15); border:1px solid #10b981; border-radius:6px;">Instrucción ejecutada correctamente. Filas afectadas: ${data.affected_rows}</div>`;
+            } else if (data.status === 'success_select') {
+                if (data.rows.length === 0) {
+                    resultsBox.innerHTML = '<div style="padding:10px; font-weight:bold; color:#10b981; background:rgba(16, 185, 129, 0.15); border:1px solid #10b981; border-radius:6px;">Consulta procesada correctamente. (La consulta devolvió 0 registros, lo cual confirma que el Rollback / Filtro funcionó).</div>';
+                    return;
+                }
+
+                let html = '<table class="result-table"><thead><tr>';
+                data.columns.forEach(col => html += `<th>${col}</th>`);
+                html += '</tr></thead><tbody>';
+
+                data.rows.forEach(row => {
+                    html += '<tr>';
+                    data.columns.forEach(col => {
+                        html += `<td>${row[col] !== null ? row[col] : '<em style="color:#64748b;">NULL</em>'}</td>`;
+                    });
+                    html += '</tr>';
+                });
+                html += '</tbody></table>';
+
+                resultsBox.innerHTML = html;
+            }
+        } catch (err) {
+            resultsBox.innerHTML = `<div style="color:#ef4444; font-weight:bold;">Error de comunicación con ejecutar.php: ${err.message}</div>`;
+        }
+    }
+
+    function executeCurrentQuery() {
+        const query = document.getElementById('sqlQuery').value.trim();
+        if (query) {
+            executeSql(query);
+        } else {
+            alert('Por favor ingrese una consulta o seleccione un botón predeterminado.');
+        }
+    }
+</script>
+
+</body>
+</html>

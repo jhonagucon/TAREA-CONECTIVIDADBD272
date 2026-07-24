@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOTY Vault - INF-272 | Jonathan Gerson Gutierrez Condori (1794689)</title>
+    <style>
+        :root {
+            --brand-purple: #8b5cf6;
+            --brand-cyan: #06b6d4;
+            --brand-pink: #ec4899;
+            --amber-gold: #f59e0b;
+            --dark-bg: #090d16;
+            --panel-bg: #0f172a;
+            --subpanel-bg: #1e293b;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--dark-bg);
+            background-image: 
+                radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 15% 85%, rgba(236, 72, 153, 0.1) 0%, transparent 40%);
+            color: var(--text-main);
+            padding: 20px 12px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .console-chassis {
+            width: 100%; 
+            max-width: 900px;
+            background-color: var(--panel-bg);
+            border: 2px solid var(--brand-purple);
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.25), 0 10px 30px rgba(0, 0, 0, 0.8);
+            padding: 18px;
+        }
+
+        .masthead-row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mascot-badge {
+            background: linear-gradient(135deg, var(--brand-purple), #6d28d9);
+            color: #ffffff;
+            font-family: 'Arial Black', sans-serif;
+            font-size: 13px;
+            padding: 6px 16px; 
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .user-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: #c084fc;
+            background: rgba(139, 92, 246, 0.1);
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .primary-nav-bar {
+            background-color: var(--subpanel-bg); 
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 14px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .nav-links { display: flex; gap: 12px; list-style: none; }
+        .nav-links a { 
+            color: var(--text-muted); 
+            font-size: 12px; 
+            font-weight: 700; 
+            text-decoration: none; 
+            padding: 6px 14px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #ffffff;
+            background-color: rgba(139, 92, 246, 0.2);
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .filter-bar {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 14px; 
+            margin-bottom: 14px; 
+            font-size: 12px; 
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .filter-bar select {
+            background-color: #0f172a;
+            color: var(--text-main);
+            border: 1px solid var(--brand-purple);
+            padding: 4px 10px;
+            border-radius: 6px;
+            outline: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .game-row-card {
+            background-color: var(--subpanel-bg); 
+            border: 1px solid var(--border-color);
+            border-radius: 8px; 
+            padding: 12px 16px; 
+            margin-bottom: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .game-row-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--brand-purple);
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="console-chassis">
+    <!-- Header -->
+    <div class="masthead-row">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <div class="mascot-badge">🎮 GOTY Vault</div>
+            <div style="background:rgba(6, 182, 212, 0.1); border:1px solid var(--brand-cyan); color:var(--brand-cyan); padding:4px 10px; font-size:11px; font-weight:700; border-radius:6px;">
+                Conectado a MySQL: bdjuegos
+            </div>
+        </div>
+        <div class="user-tag">JONATHAN GUTIERREZ CONDORI | RU: 1794689</div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="primary-nav-bar">
+        <ul class="nav-links">
+            <li><a href="#" class="active">🎮 Catálogo GOTY</a></li>
+            <li><a href="index.html">💻 Consola SQL</a></li>
+        </ul>
+        <a href="index.html" style="background:linear-gradient(135deg, var(--amber-gold), #d97706); color:#030712; font-size:11px; font-weight:800; padding:6px 14px; border-radius:6px; text-decoration:none; box-shadow:0 0 10px rgba(245, 158, 11, 0.4);">
+            Consola SQL ▶
+        </a>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <span>Filtrar por Año:</span> 
+        <select id="filterYear" onchange="loadGamesFromDb()">
+            <option value="ALL">Todos los años</option>
+            <option value="2015">2015</option>
+            <option value="2016">2016</option>
+        </select>
+    </div>
+
+    <!-- Games List -->
+    <div id="gamesContainer">
+        <div style="padding:14px; font-weight:bold; color:var(--text-muted);">Cargando catálogo desde MySQL (bdjuegos)...</div>
+    </div>
+</div>
+
+<script>
+    async function loadGamesFromDb() {
+        const year = document.getElementById('filterYear').value;
+        const container = document.getElementById('gamesContainer');
+
+        try {
+            const res = await fetch(`obtener.php?anio=${year}`);
+            const json = await res.json();
+
+            if (json.status === 'success') {
+                container.innerHTML = '';
+                json.data.forEach(g => {
+                    const card = document.createElement('div');
+                    card.className = 'game-row-card';
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div>
+                                <strong style="font-size:14px; color:#ffffff;">${g.titulo} (${g.anio})</strong>
+                                <span style="font-size:10px; background:rgba(245, 158, 11, 0.2); color:var(--amber-gold); border:1px solid var(--amber-gold); padding:2px 8px; border-radius:12px; font-weight:700; margin-left:8px;">
+                                    ${g.estado_goty}
+                                </span>
+                                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+                                    Género: <strong style="color:var(--text-main);">${g.genero}</strong> | 
+                                    Dev: <strong style="color:var(--text-main);">${g.desarrollador}</strong> | 
+                                    Metacritic: <strong style="color:var(--brand-cyan);">${g.puntuacion_metacritic}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            } else {
+                container.innerHTML = `<div style="color:#ef4444; font-size:12px; padding:10px;">Error: ${json.message}</div>`;
+            }
+        } catch (e) {
+            container.innerHTML = '<div style="color:#ef4444; font-size:12px; padding:10px;">Error cargando datos desde MySQL. Asegúrate de iniciar XAMPP.</div>';
+        }
+    }
+
+    loadGamesFromDb();
+</script>
+
+</body>
+</html>
