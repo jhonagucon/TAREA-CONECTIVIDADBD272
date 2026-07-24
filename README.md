@@ -13,7 +13,7 @@
 Aplicación web interactiva desarrollada para la gestión de inventario y catálogo de una **Tienda Deportiva (Sport Vault)** con conectividad entre **PHP** y **MySQL** (`bddeportes`):
 
 1. 💻 **Consola SQL Terminal (`index.html`)**: Entorno web interactivo que permite escribir y ejecutar consultas SQL dinámicas (DDL, DML, Funciones, Triggers, Cursores y Transacciones) sobre la base de datos deportiva.
-2. ⚽ **Catálogo Deportivo (`juego.html`)**: Interfaz de productos deportivos que consume datos en vivo desde MySQL (`bddeportes`) mediante peticiones asíncronas `fetch()` en formato JSON.
+2. ⚽ **Catálogo Deportivo (`tienda.html`)**: Interfaz de productos deportivos que consume datos en vivo desde MySQL (`bddeportes`) mediante peticiones asíncronas `fetch()` en formato JSON.
 
 ---
 
@@ -25,8 +25,8 @@ TAREA-CONECTIVIDADBD272/
 ├── ejecutar.php        # Motor de procesamiento de consultas SQL dinámicas
 ├── obtener.php         # Endpoint API JSON para el catálogo de productos deportivos
 ├── index.html          # Interfaz de la Consola SQL Terminal
-├── juego.html          # Interfaz del Catálogo Deportivo (Sport Vault)
-├── script.sql          # Script SQL completo (DDL + DML + Función + Trigger + Cursor)
+├── tienda.html         # Interfaz del Catálogo Deportivo (Sport Vault)
+├── scripttienda.sql    # Script SQL completo (DDL + DML + Función + Trigger + Cursor)
 └── README.md           # Documentación del proyecto
 ```
 
@@ -34,7 +34,7 @@ TAREA-CONECTIVIDADBD272/
 
 ## 🗄️ Base de Datos (`bddeportes`)
 
-El script `script.sql` incluye la creación y estructuración completa de la base de datos de la tienda deportiva:
+El script `scripttienda.sql` incluye la creación y estructuración completa de la base de datos de la tienda deportiva:
 
 - **Tablas**: `categorias` (Calzado, Indumentaria, Balones, etc.), `juegos` (Productos), `premios_juegos` (Destacados/Promociones), `auditoria_juegos`, `estadisticas_genero`.
 - **Función Almacenada**: `fn_estado_goty_juego(id_juego)` — Determina el estado de stock y destacado del producto deportivo.
@@ -47,10 +47,10 @@ El script `script.sql` incluye la creación y estructuración completa de la bas
 
 1. Colocar los archivos en la carpeta `C:\xampp\htdocs\TAREA-CONECTIVIDADBD272\`.
 2. Iniciar los servicios de **Apache** y **MySQL** desde el Panel de Control de XAMPP.
-3. Ingresar a `http://localhost/phpmyadmin` e importar el archivo `script.sql` (creará la base de datos `bddeportes`).
+3. Ingresar a `http://localhost/phpmyadmin` e importar el archivo `scripttienda.sql` (creará la base de datos `bddeportes`).
 4. Abrir en el navegador:
    - Consola SQL: `http://localhost/TAREA-CONECTIVIDADBD272/index.html`
-   - Catálogo Deportivo: `http://localhost/TAREA-CONECTIVIDADBD272/juego.html`
+   - Catálogo Deportivo: `http://localhost/TAREA-CONECTIVIDADBD272/tienda.html`
 
 ---
 
